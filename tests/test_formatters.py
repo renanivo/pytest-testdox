@@ -127,6 +127,15 @@ class TestFormatResult:
             '    fourth line'.format(os.linesep)
         )
 
+    @pytest.mark.parametrize('newline', ['\n', '\r\n'])
+    def test_should_indent_multiline_titles_regardless_of_platform(
+        self, newline
+    ):
+        text = f'first{newline}second'
+        assert formatters.format_result_str('>>> ', text) == (
+            f'>>> first{os.linesep}    second'
+        )
+
     def test_should_remove_empty_lines(self):
         text = (
             'first line{0}' '{0}' 'second line{0}' '{0}' '{0}' 'third line'
