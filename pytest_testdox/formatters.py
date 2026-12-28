@@ -28,7 +28,7 @@ def format_module_name(module_name: str, patterns: List[str]):
 
 
 def format_result_str(outcome: str, node_str: str):
-    lines = node_str.split(os.linesep)
+    lines = node_str.replace('\r\n', '\n').split('\n')
     if len(lines) == 1:
         return outcome + node_str
 
